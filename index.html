@@ -1,0 +1,1804 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>წიგნის სამყარო</title>
+
+<style>
+
+/* ძირითადი დიზაინი */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #7254d6;
+    --green: #259b76;
+    --yellow: #ffcf63;
+    --text: #303047;
+}
+
+body {
+    margin: 0;
+    font-family: "Sylfaen", "Segoe UI", sans-serif;
+    background: #f5f3ff;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button, select, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:focus-visible, select:focus-visible,
+input:focus-visible {
+    outline: 3px solid #7254d6;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
+    transform: none;
+}
+
+/* ზედა მენიუ */
+
+header {
+    background: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.logo {
+    color: var(--purple);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514478;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #eee9ff;
+}
+
+/* მისასალმებელი ნაწილი */
+
+.hero {
+    background: linear-gradient(135deg, #7254d6, #9675ed);
+    color: white;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.hero-icon {
+    font-size: 65px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 10px 0;
+}
+
+.hero p {
+    font-size: 19px;
+    max-width: 650px;
+    margin: 15px auto 25px;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--yellow);
+    color: #443316;
+    border: none;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* მთავარი კონტეინერი */
+
+main {
+    max-width: 1100px;
+    width: 92%;
+    margin: 35px auto;
+}
+
+section {
+    scroll-margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 25px;
+    color: #5540a8;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #676479;
+    margin-top: 0;
+}
+
+/* პროგრესის დაფა */
+
+.progress-section {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #7254d60b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #f5f1ff;
+    padding: 18px 10px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat-number {
+    font-size: 28px;
+    color: var(--purple);
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 18px;
+    background: #eae5f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #35ac85, #76dbad);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#progressMessage {
+    color: #426e5e;
+    font-weight: bold;
+}
+
+/* საკითხავი ტექსტების ბარათები */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #7254d612;
+}
+
+.book-card.active {
+    border-color: var(--purple);
+}
+
+.book-cover {
+    min-height: 145px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+}
+
+.easy-cover {
+    background: #d8f5e5;
+}
+
+.medium-cover {
+    background: #fff0c8;
+}
+
+.hard-cover {
+    background: #e7dcff;
+}
+
+.book-info {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-info h3 {
+    margin: 12px 0 5px;
+}
+
+.book-info p {
+    flex: 1;
+    color: #676479;
+}
+
+.level {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.easy {
+    background: #dcf5e7;
+    color: #176b45;
+}
+
+.medium {
+    background: #fff0c8;
+    color: #855800;
+}
+
+.hard {
+    background: #e8dfff;
+    color: #6540ae;
+}
+
+.book-button {
+    width: 100%;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+/* კითხვის სივრცე */
+
+.reader-section {
+    background: white;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #7254d60b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.reader-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.reader-emoji {
+    font-size: 45px;
+}
+
+.reader-heading h2 {
+    margin: 0;
+    color: #5540a8;
+}
+
+/* კითხვის პარამეტრები */
+
+.settings {
+    background: #f3f0ff;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.settings h3 {
+    margin-top: 0;
+    color: #5540a8;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.setting {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setting label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--purple);
+}
+
+select {
+    width: 100%;
+    border: 1px solid #d6ccef;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    color: var(--text);
+}
+
+/* საკითხავი ტექსტი */
+
+.reading-area {
+    padding: 28px;
+    background: #fffdf5;
+    border: 1px solid #e5e0d5;
+    border-radius: 18px;
+    font-size: 22px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+}
+
+.reading-area p {
+    margin: 0 0 18px;
+}
+
+.reading-area p:last-child {
+    margin-bottom: 0;
+}
+
+/* უცნობი სიტყვები */
+
+.word {
+    display: inline;
+    font: inherit;
+    color: #6040b8;
+    background: #ebe1ff;
+    border: none;
+    border-bottom: 2px dashed #7254d6;
+    padding: 0 3px;
+    border-radius: 4px;
+}
+
+.word:hover {
+    transform: none;
+    background: #d8c8ff;
+}
+
+.word-tip {
+    font-size: 14px;
+    color: #676479;
+}
+
+.dictionary {
+    margin-top: 15px;
+    padding: 18px;
+    background: #fff4d5;
+    border-radius: 14px;
+    border-left: 5px solid #e8b33e;
+}
+
+.dictionary h3 {
+    margin: 0 0 5px;
+}
+
+.dictionary p {
+    margin: 0;
+}
+
+/* დავალებები */
+
+.quiz-heading {
+    margin-top: 35px;
+    color: #5540a8;
+}
+
+.question-card {
+    background: #faf9ff;
+    border: 1px solid #e4ddf5;
+    border-radius: 17px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.question-card h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.option {
+    background: white;
+    border: 2px solid #e2d9f5;
+    padding: 13px 16px;
+    color: var(--text);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.option:hover:not(:disabled) {
+    border-color: var(--purple);
+    background: #f0eaff;
+}
+
+.option.correct {
+    background: #dcf6e7;
+    border-color: #37a775;
+    color: #176b45;
+    font-weight: bold;
+}
+
+.option.wrong {
+    background: #fff0e5;
+    border-color: #eab17d;
+}
+
+.hint-button {
+    border: none;
+    background: #ffedb7;
+    color: #6f531a;
+    padding: 8px 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.hint-text {
+    background: #fff7df;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.feedback {
+    margin-top: 12px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.feedback:empty {
+    display: none;
+}
+
+.feedback.success {
+    background: #dcf6e7;
+    color: #176b45;
+    padding: 12px;
+}
+
+.feedback.retry {
+    background: #fff0db;
+    color: #80551c;
+    padding: 12px;
+}
+
+/* დასრულების შეტყობინება */
+
+.completion {
+    background: linear-gradient(135deg, #e1faed, #f1e8ff);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.completion-icon {
+    font-size: 55px;
+}
+
+.completion h2 {
+    color: #5540a8;
+}
+
+.reset-button {
+    background: transparent;
+    border: 1px solid #c9bce8;
+    border-radius: 10px;
+    color: #67558f;
+    padding: 8px 14px;
+    margin-top: 10px;
+}
+
+/* ქვედა ნაწილი */
+
+footer {
+    background: #eae4fa;
+    padding: 25px 15px;
+    color: #645587;
+    text-align: center;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* მობილური ტელეფონისთვის */
+
+@media (max-width: 700px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 7px;
+    }
+
+    .hero {
+        padding: 35px 15px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-section, .reader-section {
+        padding: 17px;
+    }
+
+    .reading-area {
+        padding: 16px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+    }
+
+    .stat-number {
+        font-size: 23px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .question-card {
+        padding: 15px;
+    }
+
+    .option {
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ზედა მენიუ -->
+
+<header>
+
+    <div class="logo">📚 წიგნის სამყარო</div>
+
+    <nav>
+        <a href="#home">მთავარი</a>
+        <a href="#library">ბიბლიოთეკა</a>
+        <a href="#progress">ჩემი პროგრესი</a>
+    </nav>
+
+</header>
+
+<!-- მისასალმებელი გვერდი -->
+
+<section class="hero" id="home">
+
+    <div class="hero-icon">📖✨</div>
+
+    <h1>იმოგზაურე წიგნების სამყაროში!</h1>
+
+    <p>
+        აღმოაჩინე საინტერესო ამბები, გაიცანი ახალი სიტყვები,
+        შეასრულე სახალისო დავალებები და გახდი პატარა
+        წიგნის მკვლევარი!
+    </p>
+
+    <a href="#library" class="main-button">
+        დავიწყოთ კითხვა →
+    </a>
+
+</section>
+
+<main>
+
+<!-- მოსწავლის პროგრესი -->
+
+<section id="progress" class="progress-section">
+
+    <h2 class="section-title">🏆 ჩემი მიღწევები</h2>
+
+    <p class="subtitle">
+        ყოველი პატარა ნაბიჯი დიდი წარმატების დასაწყისია!
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">📚</div>
+            <div class="stat-number" id="booksCount">0</div>
+            <div class="stat-label">დასრულებული ტექსტი</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">✅</div>
+            <div class="stat-number" id="correctCount">0</div>
+            <div class="stat-label">სწორი პასუხი</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number" id="starsCount">0</div>
+            <div class="stat-label">ვარსკვლავი</div>
+        </div>
+
+    </div>
+
+    <div class="progress-label">
+        <span>ჩემი პროგრესი</span>
+        <span id="progressPercent">0%</span>
+    </div>
+
+    <div class="progress-track"
+         id="progressTrack"
+         role="progressbar"
+         aria-label="საერთო პროგრესი"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0">
+
+        <div class="progress-fill" id="progressBar"></div>
+
+    </div>
+
+    <p id="progressMessage" aria-live="polite">
+        შენი თავგადასავალი ახლა იწყება!
+    </p>
+
+    <button class="reset-button" onclick="resetProgress()">
+        პროგრესის განულება
+    </button>
+
+</section>
+
+<!-- ბიბლიოთეკა -->
+
+<section id="library">
+
+    <h2 class="section-title">📚 ჩემი ბიბლიოთეკა</h2>
+
+    <p class="subtitle">
+        აირჩიე შენთვის სასურველი საკითხავი ტექსტი.
+        შეგიძლია ნებისმიერ დროს შეცვალო სირთულის დონე.
+    </p>
+
+    <div class="book-grid">
+
+        <article class="book-card" id="card-easy">
+
+            <div class="book-cover easy-cover">🐱🌳</div>
+
+            <div class="book-info">
+
+                <span class="level easy">● მარტივი</span>
+
+                <h3>პატარა კნუტი</h3>
+
+                <p>
+                    მოკლე და მარტივი ამბავი მეგობრობისა
+                    და მზრუნველობის შესახებ.
+                </p>
+
+                <button class="book-button"
+                        onclick="openBook('easy')">
+                    წაკითხვა →
+                </button>
+
+            </div>
+
+        </article>
+
+        <article class="book-card" id="card-medium">
+
+            <div class="book-cover medium-cover">🌱🌻</div>
+
+            <div class="book-info">
+
+                <span class="level medium">● საშუალო</span>
+
+                <h3>ჯადოსნური თესლი</h3>
+
+                <p>
+                    საინტერესო ისტორია მოთმინების,
+                    შრომისა და პასუხისმგებლობის შესახებ.
+                </p>
+
+                <button class="book-button"
+                        onclick="openBook('medium')">
+                    წაკითხვა →
+                </button>
+
+            </div>
+
+        </article>
+
+        <article class="book-card" id="card-hard">
+
+            <div class="book-cover hard-cover">🌲🦉</div>
+
+            <div class="book-info">
+
+                <span class="level hard">● რთული</span>
+
+                <h3>ტყის საიდუმლო</h3>
+
+                <p>
+                    თავგადასავალი, რომელიც დაკვირვებას,
+                    დაფიქრებასა და დასკვნების გამოტანას მოითხოვს.
+                </p>
+
+                <button class="book-button"
+                        onclick="openBook('hard')">
+                    წაკითხვა →
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- კითხვისა და დავალებების სივრცე -->
+
+<section id="reader" class="reader-section hidden">
+
+    <div class="reader-heading">
+
+        <span class="reader-emoji" id="bookEmoji"></span>
+
+        <div>
+            <span class="level" id="bookLevel"></span>
+            <h2 id="bookTitle" tabindex="-1"></h2>
+        </div>
+
+    </div>
+
+    <!-- ინდივიდუალური პარამეტრები -->
+
+    <div class="settings">
+
+        <h3>⚙️ მოირგე კითხვის სივრცე</h3>
+
+        <div class="settings-grid">
+
+            <div class="setting">
+
+                <label for="fontSize">
+                    🔠 ტექსტის ზომა:
+                    <span id="fontValue">22</span>
+                </label>
+
+                <input type="range"
+                       id="fontSize"
+                       min="16"
+                       max="36"
+                       value="22"
+                       oninput="changeFont()">
+
+            </div>
+
+            <div class="setting">
+
+                <label for="backgroundColor">
+                    🎨 ტექსტის ფონი
+                </label>
+
+                <select id="backgroundColor"
+                        onchange="changeBackground()">
+
+                    <option value="#fffdf5">კრემისფერი</option>
+                    <option value="#ffffff">თეთრი</option>
+                    <option value="#e6f5ff">ცისფერი</option>
+                    <option value="#e5f5e9">ღია მწვანე</option>
+                    <option value="#f2e9ff">ღია იისფერი</option>
+                    <option value="#fff4d5">ღია ყვითელი</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting">
+
+                <label for="lineSpacing">
+                    ↕️ სტრიქონებს შორის დაშორება
+                </label>
+
+                <select id="lineSpacing"
+                        onchange="changeSpacing()">
+
+                    <option value="1.4">მცირე</option>
+                    <option value="1.9" selected>საშუალო</option>
+                    <option value="2.4">დიდი</option>
+                    <option value="3">ძალიან დიდი</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="word-tip">
+        💡 დააჭირე იისფრად მონიშნულ სიტყვებს,
+        რომ მათი მნიშვნელობა გაიგო.
+    </p>
+
+    <div class="reading-area" id="readingText"></div>
+
+    <!-- უცნობი სიტყვების განმარტებები -->
+
+    <div class="dictionary hidden"
+         id="dictionary"
+         aria-live="polite">
+
+        <h3 id="wordTitle"></h3>
+
+        <p id="wordMeaning"></p>
+
+        <button class="hint-button" onclick="closeDictionary()">
+            დახურვა
+        </button>
+
+    </div>
+
+    <!-- ინტერაქტიური დავალებები -->
+
+    <h2 class="quiz-heading">🧠 შევამოწმოთ, რა გავიგეთ!</h2>
+
+    <p>
+        ყურადღებით წაიკითხე შეკითხვები და აირჩიე
+        სწორი პასუხი. თუ გაგიჭირდება, გამოიყენე მინიშნება.
+    </p>
+
+    <p id="bookProgress" aria-live="polite"></p>
+
+    <div id="quizContainer"></div>
+
+    <!-- წარმატების შეტყობინება -->
+
+    <div class="completion hidden" id="completion">
+
+        <div class="completion-icon">🎉🏆⭐</div>
+
+        <h2>ყოჩაღ, პატარა მკვლევარო!</h2>
+
+        <p>
+            შენ წარმატებით შეასრულე ყველა დავალება.
+            შეგიძლია ახალი ამბავი აღმოაჩინო!
+        </p>
+
+        <a href="#library" class="main-button">
+            სხვა ტექსტის არჩევა
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <strong>📚 წიგნის სამყარო</strong>
+
+    <p>
+        წაიკითხე • აღმოაჩინე • გაიაზრე • განვითარდი
+    </p>
+
+    <small>
+        საგანმანათლებლო სივრცე პატარა მკითხველებისთვის
+    </small>
+
+</footer>
+
+<script>
+
+/* საკითხავი ტექსტები, ლექსიკონი და დავალებები */
+
+const books = {
+
+    easy: {
+
+        title: "პატარა კნუტი",
+        level: "მარტივი დონე",
+        emoji: "🐱",
+
+        text: `
+            <p>
+                ერთ მზიან დილას ანა ეზოში თამაშობდა.
+                უეცრად ხის ქვეშ პატარა კნუტი დაინახა.
+                კნუტი შეშინებული იყო და ჩუმად კნაოდა.
+            </p>
+
+            <p>
+                ანა კნუტს მიუახლოვდა, წყალი და საკვები
+                მიუტანა. კნუტი ნელ-ნელა დამშვიდდა.
+                ანამ მისთვის პატარა
+                <button class="word"
+                    onclick="showWord('თავშესაფარი')">
+                    თავშესაფარი
+                </button>
+                მოაწყო.
+            </p>
+
+            <p>
+                მალე კნუტი ანას დაუმეგობრდა.
+                გოგონა მიხვდა, რომ
+                <button class="word"
+                    onclick="showWord('მზრუნველობა')">
+                    მზრუნველობა
+                </button>
+                მეგობრობის დასაწყისი შეიძლება იყოს.
+            </p>
+        `,
+
+        dictionary: {
+            "თავშესაფარი":
+                "ადგილი, სადაც ადამიანს ან ცხოველს შეუძლია უსაფრთხოდ ყოფნა.",
+
+            "მზრუნველობა":
+                "სხვისი დახმარება, მოვლა და მის კეთილდღეობაზე ფიქრი."
+        },
+
+        questions: [
+
+            {
+                question: "სად დაინახა ანამ კნუტი?",
+                options: [
+                    "სახლში",
+                    "ხის ქვეშ",
+                    "სკოლაში"
+                ],
+                answer: 1,
+                hint: "გაიხსენე მოთხრობის პირველი აბზაცი.",
+                feedback: "სწორია! ანამ კნუტი ხის ქვეშ დაინახა."
+            },
+
+            {
+                question: "როგორ დაეხმარა ანა კნუტს?",
+                options: [
+                    "წყალი და საკვები მიუტანა",
+                    "ეზოდან გააგდო",
+                    "ყურადღება არ მიაქცია"
+                ],
+                answer: 0,
+                hint: "გაიხსენე, რა სჭირდებოდა შეშინებულ კნუტს.",
+                feedback: "ყოჩაღ! ანამ კნუტზე იზრუნა."
+            },
+
+            {
+                question: "რა გვასწავლა ამ ამბავმა?",
+                options: [
+                    "ცხოველებს უნდა მოვერიდოთ",
+                    "მხოლოდ თამაშია მნიშვნელოვანი",
+                    "სხვებზე ზრუნვა მნიშვნელოვანია"
+                ],
+                answer: 2,
+                hint: "დაფიქრდი, როგორ დაუმეგობრდნენ ანა და კნუტი ერთმანეთს.",
+                feedback: "შესანიშნავია! შენ მოთხრობის მთავარი სათქმელი გაიგე."
+            }
+
+        ]
+
+    },
+
+    medium: {
+
+        title: "ჯადოსნური თესლი",
+        level: "საშუალო დონე",
+        emoji: "🌻",
+
+        text: `
+            <p>
+                გაზაფხულის ერთ დღეს ბებიამ ლუკას პატარა
+                თესლი აჩუქა. მან უთხრა, რომ თესლიდან
+                ლამაზი ყვავილი გაიზრდებოდა, თუ ბიჭი
+                ყოველდღე იზრუნებდა მასზე.
+            </p>
+
+            <p>
+                ლუკამ თესლი ქოთანში დარგო, მორწყა და
+                მზიან ფანჯარასთან დადგა. მეორე დილით
+                ბიჭი ყვავილის დანახვას ელოდა, მაგრამ
+                მიწაზე არაფერი ჩანდა.
+                ის ძალიან იმედგაცრუებული დარჩა.
+            </p>
+
+            <p>
+                ბებიამ აუხსნა, რომ მცენარეს გასაზრდელად
+                დრო და
+                <button class="word"
+                    onclick="showWord('მოთმინება')">
+                    მოთმინება
+                </button>
+                სჭირდება. ლუკამ ყოველდღე გააგრძელა
+                მცენარის მოვლა.
+            </p>
+
+            <p>
+                რამდენიმე დღის შემდეგ მიწიდან პატარა
+                მწვანე ღერო ამოიზარდა. კვირების შემდეგ
+                კი ქოთანში ულამაზესი ყვავილი გაშლილიყო.
+                ლუკა მიხვდა, რომ ნამდვილი ჯადოსნობა
+                შრომასა და
+                <button class="word"
+                    onclick="showWord('პასუხისმგებლობაში')">
+                    პასუხისმგებლობაში
+                </button>
+                იმალებოდა.
+            </p>
+        `,
+
+        dictionary: {
+            "მოთმინება":
+                "ლოდინისა და სირთულეების მშვიდად გადალახვის უნარი.",
+
+            "პასუხისმგებლობაში":
+                "პასუხისმგებლობა ნიშნავს საკუთარი მოვალეობის შესრულებასა და საკუთარ მოქმედებებზე პასუხისგებას."
+        },
+
+        questions: [
+
+            {
+                question: "რატომ იყო ლუკა იმედგაცრუებული?",
+                options: [
+                    "ბებიამ თესლი არ მისცა",
+                    "ქოთანი გაუტყდა",
+                    "თესლიდან ყვავილი მაშინვე არ გაიზარდა"
+                ],
+                answer: 2,
+                hint: "რას ელოდა ლუკა თესლის დარგვიდან მეორე დილით?",
+                feedback: "სწორია! ლუკას ყვავილის სწრაფად გაზრდა სურდა."
+            },
+
+            {
+                question: "რა გააკეთა ლუკამ ყვავილის გასაზრდელად?",
+                options: [
+                    "თესლს ყოველდღე უვლიდა",
+                    "თესლი გადააგდო",
+                    "ქოთანი ბნელ ადგილას დადგა"
+                ],
+                answer: 0,
+                hint: "გაიხსენე, როგორ ასრულებდა ლუკა ბებიას რჩევას.",
+                feedback: "ყოჩაღ! ლუკამ მცენარეზე პასუხისმგებლობა აიღო."
+            },
+
+            {
+                question: "რას გულისხმობს ამბავში ნამდვილი ჯადოსნობა?",
+                options: [
+                    "ჯადოსნური სიტყვების წარმოთქმას",
+                    "შრომასა და მოთმინებას",
+                    "განსაკუთრებული ქოთნის შეძენას"
+                ],
+                answer: 1,
+                hint: "იყო თუ არა თესლი სინამდვილეში ჯადოსნური?",
+                feedback: "შესანიშნავია! შენ ტექსტის მთავარი იდეა აღმოაჩინე."
+            }
+
+        ]
+
+    },
+
+    hard: {
+
+        title: "ტყის საიდუმლო",
+        level: "რთული დონე",
+        emoji: "🦉",
+
+        text: `
+            <p>
+                მარიამს ბუნებაში სეირნობა და ახალი
+                ადგილების აღმოჩენა უყვარდა. ერთ შაბათს
+                იგი მამასთან ერთად ტყეში გაემგზავრა.
+                გოგონა ინტერესით აკვირდებოდა გარემოს
+                და პატარა რვეულში ჩანაწერებს აკეთებდა.
+            </p>
+
+            <p>
+                ტყის სიღრმეში მარიამმა მიწაზე დაყრილი
+                პლასტმასის ბოთლები და ქაღალდები შენიშნა.
+                იქვე პატარა ნაკადული მიედინებოდა.
+                გოგონას გაუჩნდა კითხვა, როგორ შეიძლებოდა
+                ნარჩენებს ტყის ბინადრებისთვის ზიანი მიეყენებინა.
+            </p>
+
+            <p>
+                მამამ აუხსნა, რომ ტყე მრავალი ცოცხალი
+                ორგანიზმის საერთო
+                <button class="word"
+                    onclick="showWord('ეკოსისტემაა')">
+                    ეკოსისტემაა
+                </button>.
+                გარემოში მომხდარმა ცვლილებამ შეიძლება
+                გავლენა მოახდინოს მცენარეებზე,
+                ცხოველებსა და ადამიანებზეც.
+            </p>
+
+            <p>
+                მარიამმა მამის დახმარებით უსაფრთხო
+                ნარჩენები ხელთათმანებით შეაგროვა.
+                თუმცა მიხვდა, რომ მხოლოდ ერთი ადამიანის
+                მოქმედება პრობლემას სრულად ვერ გადაჭრიდა.
+                ამიტომ გადაწყვიტა, თანაკლასელებისთვისაც
+                გაეზიარებინა თავისი აღმოჩენა.
+            </p>
+
+            <p>
+                ორშაბათს მარიამმა კლასში გარემოს დაცვის
+                შესახებ ისაუბრა. ბავშვებმა გადაწყვიტეს,
+                მოეწყოთ საინფორმაციო კამპანია და სხვებისთვისაც
+                აეხსნათ ბუნების დაცვის მნიშვნელობა.
+                მარიამის პატარა
+                <button class="word"
+                    onclick="showWord('ინიციატივა')">
+                    ინიციატივა
+                </button>
+                საერთო საქმედ გადაიქცა.
+            </p>
+        `,
+
+        dictionary: {
+            "ეკოსისტემაა":
+                "ეკოსისტემა არის ცოცხალი ორგანიზმებისა და მათი გარემოს ურთიერთდაკავშირებული ერთობლიობა.",
+
+            "ინიციატივა":
+                "ახალი საქმის საკუთარი სურვილით წამოწყება ან იდეის შეთავაზება."
+        },
+
+        questions: [
+
+            {
+                question: "რა პრობლემას წააწყდა მარიამი ტყეში?",
+                options: [
+                    "გარემო ნარჩენებით იყო დაბინძურებული",
+                    "ტყეში ყველა ხე გამხმარი იყო",
+                    "ნაკადულში წყალი აღარ იყო"
+                ],
+                answer: 0,
+                hint: "გაიხსენე, რა შენიშნა გოგონამ მიწაზე.",
+                feedback: "სწორია! შენ ტექსტში მნიშვნელოვანი ინფორმაცია იპოვე."
+            },
+
+            {
+                question: "რატომ გადაწყვიტა მარიამმა თანაკლასელებისთვის ამბის გაზიარება?",
+                options: [
+                    "უნდოდა, სკოლაში აღარ წასულიყო",
+                    "სურდა, მხოლოდ თავისი რვეული ეჩვენებინა",
+                    "მიხვდა, რომ პრობლემის მოგვარებაში სხვების ჩართულობაც მნიშვნელოვანი იყო"
+                ],
+                answer: 2,
+                hint: "როგორ ფიქრობდა მარიამი ერთი ადამიანის შესაძლებლობებზე?",
+                feedback: "ყოჩაღ! შენ პერსონაჟის მოქმედების მიზეზი გაიაზრე."
+            },
+
+            {
+                question: "რომელი წინადადება გამოხატავს ტექსტის მთავარ სათქმელს?",
+                options: [
+                    "ტყეში სეირნობა მხოლოდ დასვენებისთვისაა საჭირო",
+                    "ერთობლივი მოქმედებით შეგვიძლია გარემოს დაცვა",
+                    "გარემოს დაცვა მხოლოდ უფროსების მოვალეობაა"
+                ],
+                answer: 1,
+                hint: "დაფიქრდი, რა შედეგი მოჰყვა მარიამის ინიციატივას.",
+                feedback: "შესანიშნავია! შენ ტექსტის მთავარი სათქმელი სწორად განსაზღვრე."
+            }
+
+        ]
+
+    }
+
+};
+
+
+/* პროგრესისა და პარამეტრების შენახვა */
+
+function readStorage(key, fallback) {
+
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch (error) {
+        return fallback;
+    }
+
+}
+
+function writeStorage(key, value) {
+
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+        // გვერდი იმუშავებს მაშინაც,
+        // თუ ბრაუზერში შენახვა შეზღუდულია.
+    }
+
+}
+
+let savedProgress = readStorage("bookWorldProgress", {});
+
+let progress = savedProgress &&
+               typeof savedProgress === "object" &&
+               !Array.isArray(savedProgress)
+               ? savedProgress : {};
+
+const defaultSettings = {
+    font: "22",
+    background: "#fffdf5",
+    spacing: "1.9"
+};
+
+let settings = {
+    ...defaultSettings,
+    ...readStorage("bookWorldSettings", {})
+};
+
+let currentBook = null;
+
+
+/* ტექსტის გახსნა */
+
+function openBook(bookId) {
+
+    currentBook = bookId;
+
+    const book = books[bookId];
+
+    document.getElementById("reader")
+        .classList.remove("hidden");
+
+    document.getElementById("bookTitle")
+        .textContent = book.title;
+
+    document.getElementById("bookEmoji")
+        .textContent = book.emoji;
+
+    const level = document.getElementById("bookLevel");
+
+    level.textContent = book.level;
+    level.className = "level " + bookId;
+
+    document.getElementById("readingText")
+        .innerHTML = book.text;
+
+    document.querySelectorAll(".book-card")
+        .forEach(card => card.classList.remove("active"));
+
+    document.getElementById("card-" + bookId)
+        .classList.add("active");
+
+    closeDictionary();
+    applySettings();
+    renderQuiz();
+
+    document.getElementById("reader")
+        .scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("bookTitle")
+        .focus({ preventScroll: true });
+
+}
+
+
+/* ინდივიდუალური კითხვის პარამეტრები */
+
+function applySettings() {
+
+    const readingText = document.getElementById("readingText");
+
+    readingText.style.fontSize = settings.font + "px";
+    readingText.style.backgroundColor = settings.background;
+    readingText.style.lineHeight = settings.spacing;
+
+    document.getElementById("fontSize").value = settings.font;
+    document.getElementById("fontValue").textContent = settings.font;
+
+    document.getElementById("backgroundColor").value =
+        settings.background;
+
+    document.getElementById("lineSpacing").value =
+        settings.spacing;
+
+}
+
+function saveSettings() {
+
+    writeStorage("bookWorldSettings", settings);
+
+}
+
+function changeFont() {
+
+    settings.font = document.getElementById("fontSize").value;
+
+    applySettings();
+    saveSettings();
+
+}
+
+function changeBackground() {
+
+    settings.background =
+        document.getElementById("backgroundColor").value;
+
+    applySettings();
+    saveSettings();
+
+}
+
+function changeSpacing() {
+
+    settings.spacing =
+        document.getElementById("lineSpacing").value;
+
+    applySettings();
+    saveSettings();
+
+}
+
+
+/* უცნობი სიტყვების განმარტება */
+
+function showWord(word) {
+
+    if (!currentBook) return;
+
+    const dictionary = document.getElementById("dictionary");
+
+    document.getElementById("wordTitle")
+        .textContent = "💡 " + word;
+
+    document.getElementById("wordMeaning")
+        .textContent = books[currentBook].dictionary[word];
+
+    dictionary.classList.remove("hidden");
+
+    dictionary.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+function closeDictionary() {
+
+    document.getElementById("dictionary")
+        .classList.add("hidden");
+
+}
+
+
+/* დავალებების ჩვენება */
+
+function renderQuiz() {
+
+    const container = document.getElementById("quizContainer");
+
+    container.innerHTML = "";
+
+    const questions = books[currentBook].questions;
+
+    questions.forEach((question, index) => {
+
+        const key = currentBook + "-" + index;
+
+        const completed = progress[key] === true;
+
+        const card = document.createElement("div");
+
+        card.className = "question-card";
+
+        card.innerHTML = `
+            <h3>
+                ${index + 1}. ${question.question}
+            </h3>
+
+            <div class="options" id="options-${index}"></div>
+
+            <button class="hint-button"
+                    id="hintButton-${index}"
+                    aria-expanded="false"
+                    aria-controls="hint-${index}"
+                    onclick="showHint(${index})">
+
+                💡 მინიშნება
+
+            </button>
+
+            <div class="hint-text hidden" id="hint-${index}">
+                ${question.hint}
+            </div>
+
+            <div class="feedback"
+                 id="feedback-${index}"
+                 aria-live="polite">
+            </div>
+        `;
+
+        container.appendChild(card);
+
+        const options = document.getElementById("options-" + index);
+
+        question.options.forEach((optionText, optionIndex) => {
+
+            const button = document.createElement("button");
+
+            button.className = "option";
+            button.textContent = optionText;
+
+            button.onclick = function() {
+                checkAnswer(index, optionIndex);
+            };
+
+            if (completed) {
+
+                button.disabled = true;
+
+                if (optionIndex === question.answer) {
+                    button.classList.add("correct");
+                    button.textContent = "✓ " + optionText;
+                }
+
+            }
+
+            options.appendChild(button);
+
+        });
+
+        if (completed) {
+
+            const feedback = document.getElementById(
+                "feedback-" + index
+            );
+
+            feedback.className = "feedback success";
+
+            feedback.textContent =
+                "⭐ " + question.feedback;
+
+        }
+
+    });
+
+    updateBookCompletion();
+
+}
+
+
+/* პასუხის შემოწმება და პოზიტიური უკუკავშირი */
+
+function checkAnswer(questionIndex, selectedIndex) {
+
+    const key = currentBook + "-" + questionIndex;
+
+    if (progress[key] === true) return;
+
+    const question =
+        books[currentBook].questions[questionIndex];
+
+    const options = document.querySelectorAll(
+        "#options-" + questionIndex + " .option"
+    );
+
+    const feedback = document.getElementById(
+        "feedback-" + questionIndex
+    );
+
+    options.forEach(button =>
+        button.classList.remove("wrong")
+    );
+
+    if (selectedIndex === question.answer) {
+
+        options[selectedIndex].classList.add("correct");
+
+        options[selectedIndex].textContent =
+            "✓ " + question.options[selectedIndex];
+
+        feedback.className = "feedback success";
+
+        feedback.textContent =
+            "⭐ " + question.feedback +
+            " შენ ერთი ვარსკვლავი დაიმსახურე!";
+
+        options.forEach(button => button.disabled = true);
+
+        progress[key] = true;
+
+        writeStorage("bookWorldProgress", progress);
+
+        updateProgress();
+
+        updateBookCompletion();
+
+    } else {
+
+        options[selectedIndex].classList.add("wrong");
+
+        feedback.className = "feedback retry";
+
+        feedback.textContent =
+            "🌱 კარგი მცდელობაა! კიდევ ერთხელ დაფიქრდი. " +
+            "შეგიძლია ტექსტს დაუბრუნდე ან მინიშნება გამოიყენო.";
+
+    }
+
+}
+
+
+/* დამხმარე მინიშნებები */
+
+function showHint(index) {
+
+    const hint = document.getElementById("hint-" + index);
+
+    const button = document.getElementById(
+        "hintButton-" + index
+    );
+
+    const isHidden = hint.classList.toggle("hidden");
+
+    button.setAttribute("aria-expanded", String(!isHidden));
+
+    button.textContent = isHidden
+        ? "💡 მინიშნება"
+        : "მინიშნების დამალვა";
+
+}
+
+
+/* ვიზუალური პროგრესის განახლება */
+
+function updateProgress() {
+
+    let totalQuestions = 0;
+    let correctAnswers = 0;
+    let completedBooks = 0;
+
+    Object.keys(books).forEach(bookId => {
+
+        const questions = books[bookId].questions;
+
+        totalQuestions += questions.length;
+
+        let bookCorrect = 0;
+
+        questions.forEach((question, index) => {
+
+            if (progress[bookId + "-" + index] === true) {
+
+                correctAnswers++;
+                bookCorrect++;
+
+            }
+
+        });
+
+        if (bookCorrect === questions.length) {
+            completedBooks++;
+        }
+
+        const cardButton = document.querySelector(
+            "#card-" + bookId + " .book-button"
+        );
+
+        cardButton.textContent =
+            bookCorrect === questions.length
+                ? "✓ წაკითხულია — გამეორება"
+                : "წაკითხვა →";
+
+    });
+
+    const percentage = Math.round(
+        correctAnswers / totalQuestions * 100
+    );
+
+    document.getElementById("booksCount")
+        .textContent = completedBooks;
+
+    document.getElementById("correctCount")
+        .textContent = correctAnswers;
+
+    document.getElementById("starsCount")
+        .textContent = correctAnswers;
+
+    document.getElementById("progressPercent")
+        .textContent = percentage + "%";
+
+    document.getElementById("progressBar")
+        .style.width = percentage + "%";
+
+    document.getElementById("progressTrack")
+        .setAttribute("aria-valuenow", percentage);
+
+    let message = "";
+
+    if (percentage === 0) {
+
+        message = "🚀 შენი თავგადასავალი ახლა იწყება!";
+
+    } else if (percentage < 50) {
+
+        message = "🌱 შესანიშნავი დასაწყისია! გააგრძელე კითხვა.";
+
+    } else if (percentage < 100) {
+
+        message = "🌟 ძალიან კარგად გამოგდის! კიდევ ცოტა დარჩა.";
+
+    } else {
+
+        message = "🏆 გილოცავ! შენ წიგნის სამყაროს მკვლევარი ხარ!";
+
+    }
+
+    document.getElementById("progressMessage")
+        .textContent = message;
+
+}
+
+
+/* კონკრეტული ტექსტის დასრულების შემოწმება */
+
+function updateBookCompletion() {
+
+    if (!currentBook) return;
+
+    const questions = books[currentBook].questions;
+
+    const answered = questions.filter((question, index) =>
+        progress[currentBook + "-" + index] === true
+    ).length;
+
+    document.getElementById("bookProgress").textContent =
+        "შესრულებული დავალებები: " +
+        answered + " / " + questions.length;
+
+    document.getElementById("completion")
+        .classList.toggle(
+            "hidden",
+            answered !== questions.length
+        );
+
+}
+
+
+/* პროგრესის განულება */
+
+function resetProgress() {
+
+    const confirmed = confirm(
+        "ნამდვილად გსურს დაგროვებული ვარსკვლავებისა " +
+        "და პროგრესის განულება?"
+    );
+
+    if (confirmed) {
+
+        progress = {};
+
+        writeStorage("bookWorldProgress", progress);
+
+        updateProgress();
+
+        if (currentBook) {
+            renderQuiz();
+        }
+
+    }
+
+}
+
+
+/* გვერდის საწყისი მდგომარეობა */
+
+applySettings();
+updateProgress();
+
+</script>
+
+</body>
+</html>
